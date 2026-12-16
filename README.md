@@ -16,7 +16,7 @@
 - **完整 SFTP 檔案瀏覽與拖曳傳輸**：登入 SSH 後自動掛載遠端目錄，支援路徑列直接跳轉、從檔案總管拖曳檔案或整個資料夾上傳、單檔／整資料夾下載與遞迴刪除，並於底部顯示獨立進度條與取消按鈕。
 - **遠端檔案即點即編、存檔自動同步**：雙擊遠端檔案會自動下載並以指定軟體開啟，存檔後即時回傳覆蓋遠端檔案。
 - **自訂檔案開啟規則與密碼記憶**：點擊右上角設定（齒輪圖示），可依副檔名指定使用 VS Code、系統預設程式或本機執行檔開啟，並可開關「記住 SSH 密碼」與保存天數。
-- **MultiExec 與 X11 Forwarding**：一鍵開啟多分頁同步輸入（MultiExec）；內建 X11 Forwarding，啟動時會自動偵測並拉起本機 VcXsrv／Xming。
+- **MultiExec 與 X11 Forwarding**：一鍵開啟多分頁同步輸入（MultiExec）；內建 X11 Server（VcXsrv），開箱即用免額外安裝，啟動時自動拉起並支援 GUI 轉發。
 - **常用指令巨集**：內建巨集面板，一鍵發送常用監控或維運指令。
 
 ## 快捷鍵與操作
@@ -39,4 +39,3 @@
 - Windows 11 / Windows 10（64-bit）
 - Microsoft Edge WebView2 Runtime（Windows 11 已內建）
 - 若要使用 VS Code 編輯遠端檔案，請確認本機已安裝 VS Code 並加入 `PATH`
-- 若要使用 X11 Forwarding，請於本機安裝 **VcXsrv**（`winget install marha.VcXsrv`）或 **Xming**
