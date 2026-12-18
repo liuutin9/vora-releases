@@ -4,10 +4,23 @@
 
 ## 下載與安裝
 
+### 方式一：PowerShell 一鍵安裝（推薦，免警告）
+
+開啟 Windows PowerShell，貼上以下指令並按 Enter，會自動下載最新版並啟動安裝程式：
+
+```powershell
+$u = ((irm [https://github.com/liuutin9/vora-releases/releases/latest/download/latest.json).platforms.PSObject.Properties](https://github.com/liuutin9/vora-releases/releases/latest/download/latest.json).platforms.PSObject.Properties) | Select-Object -First 1).Value.url; $f = "$env:TEMP\Vora-setup.exe"; iwr $u -OutFile $f; Start-Process $f
+```
+
+### 方式二：手動下載安裝檔
+
 1. 前往右側 [**Releases**](https://github.com/liuutin9/vora-releases/releases/latest) 下載最新版本的 `Vora_x.x.x_x64-setup.exe`。
 2. 執行安裝檔完成安裝。
    > **首次安裝提示**：由於目前為獨立開發版本（尚未加入商業程式碼簽章），瀏覽器下載或 Windows SmartScreen 可能會跳出未知發行者提示，點選 **保留（Keep anyway）** 與 **其他資訊 → 仍要執行** 即可。
-3. **自動更新**：安裝完成後，當有新版本發佈時，Vora 右上角會自動提示更新，點擊即可背景下載並重啟套用。
+
+### 自動更新
+
+安裝完成後，當有新版本發佈時，Vora 右上角會自動提示更新，點擊即可背景下載並重啟套用。
 
 ## 主要功能
 
