@@ -12,10 +12,11 @@
 開啟 Windows PowerShell，貼上以下指令並按 Enter，會自動下載最新版並啟動安裝程式：
 
 ```powershell
-$u = ((irm https://api.github.com/repos/liuutin9/vora-releases/releases/latest).assets |
-Where-Object { $_.name -like '*_x64-setup.exe' } | Select-Object -First
-1).browser_download_url; $f = "$env:TEMP\Vora-setup.exe"; iwr $u -OutFile $f; Start-Process
-$f
+$r = irm https://api.github.com/repos/liuutin9/vora-releases/releases/latest
+$u = ($r.assets | Where-Object { $_.name -like '*_x64-setup.exe' } | Select-Object -First
+1).browser_download_url
+iwr $u -OutFile "$env:TEMP\Vora-setup.exe"
+Start-Process "$env:TEMP\Vora-setup.exe"
 ```
 
 #### 方式二：手動下載安裝檔
@@ -23,9 +24,9 @@ $f
 1. 前往右側 [**Releases**](https://github.com/liuutin9/vora-releases/releases/latest)
 下載最新版本的 `Vora_x.x.x_x64-setup.exe`。
 2. 執行安裝檔完成安裝。
- > **首次安裝提示**：由於目前為獨立開發版本（尚未加入商業程式碼簽章），瀏覽器下載或 Windows
- SmartScreen 可能會跳出未知發行者提示，點選 **保留（Keep anyway）** 與 **其他資訊 →
- 仍要執行** 即可。
+   > **首次安裝提示**：由於目前為獨立開發版本（尚未加入商業程式碼簽章），瀏覽器下載或 Windows
+   SmartScreen 可能會跳出未知發行者提示，點選 **保留（Keep anyway）** 與 **其他資訊 →
+   仍要執行** 即可。
 
 ---
 
@@ -36,19 +37,21 @@ $f
 開啟終端機，貼上以下指令並按 Enter：
 
 ```bash
-u=$(curl -fsSL https://api.github.com/repos/liuutin9/vora-releases/releases/latest | grep -oE
-'https://[^"]+_amd64\.deb' | head -n 1) && curl -fSL "$u" -o /tmp/vora.deb && sudo apt
-install -y /tmp/vora.deb && rm -f /tmp/vora.deb
+URL=$(curl -fsSL https://api.github.com/repos/liuutin9/vora-releases/releases/latest | grep
+-oE 'https://[^"]+_amd64\.deb' | head -n 1)
+curl -fSL "$URL" -o /tmp/vora.deb
+sudo apt install -y /tmp/vora.deb
+rm -f /tmp/vora.deb
 ```
 
-#### 方式二：手動下載 `.deb` 或 `.AppImage`
+#### 方式二：手動下載 `.deb` 安裝檔
 
-1. 前往右側 [**Releases**](https://github.com/liuutin9/vora-releases/releases/latest) 下載：
- - **`.deb`（Ubuntu / Debian 推薦）**：下載 `Vora_x.x.x_amd64.deb` 後執行 `sudo apt install
- ./Vora_x.x.x_amd64.deb`。
- - **`.AppImage`（免安裝、跨發行版）**：下載 `Vora_x.x.x_amd64.AppImage` 後執行 `chmod +x
- Vora_x.x.x_amd64.AppImage && ./Vora_x.x.x_amd64.AppImage`（若系統提示缺少 FUSE，可先執行
- `sudo apt install libfuse2t64`）。
+1. 前往右側 [**Releases**](https://github.com/liuutin9/vora-releases/releases/latest)
+下載最新版本的 `Vora_x.x.x_amd64.deb`。
+2. 於終端機執行安裝：
+   ```bash
+   sudo apt install ./Vora_x.x.x_amd64.deb
+   ```
 
 > **Linux 顯示排查提醒**：在部分 GPU 驅動環境下若遇到畫面異常（白畫面／黑畫面／破圖），可使用
 `WEBKIT_DISABLE_DMABUF_RENDERER=1 vora` 啟動。
@@ -57,8 +60,9 @@ install -y /tmp/vora.deb && rm -f /tmp/vora.deb
 
 ### 自動更新
 
-安裝完成後，當有新版本發佈時，Vora 右上角會自動提示更新，點擊即可背景下載並重啟套用（Linux 端
-`.deb` 安裝版本亦可隨時重跑上方一鍵安裝指令覆蓋升級，設定與連線紀錄會完整保留）。
+Windows 與 Linux（`.deb`）版本皆支援應用內自動更新。當有新版本發佈時，Vora
+右上角會自動提示更新，點擊即可背景下載並安裝套用（Linux
+端安裝更新時會彈出系統密碼授權視窗，原有設定與連線紀錄皆會完整保留）。
 
 ## 主要功能
 
